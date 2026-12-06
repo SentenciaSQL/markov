@@ -129,7 +129,8 @@ export class MonteCarloService {
     const weights = pi.map((p, i) => (i === 0 ? 0 : p / activeMass));
     const samples: number[] = [];
     for (let i = 0; i < N; i++) {
-      const state = rng.sampleDiscrete(weights);
+      let state = rng.sampleDiscrete(weights);
+      if (state === 0 || rates[state] <= 0) state = 1;
       samples.push(rng.sampleExponential(rates[state]));
     }
     const cdf = (h: number) =>

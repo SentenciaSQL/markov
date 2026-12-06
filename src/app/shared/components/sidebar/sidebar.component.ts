@@ -8,7 +8,6 @@ interface NavItem {
   path: string;
   label: string;
   hint: string;
-  icon: string;
 }
 
 @Component({
@@ -40,7 +39,11 @@ interface NavItem {
             class="group flex items-start gap-3 rounded-xl px-3 py-3 text-sm text-slate-600 transition hover:bg-slate-50"
             (click)="store.toggleSidebar(false)"
           >
-            <span class="mt-0.5 text-[#1d4ed8]" [innerHTML]="item.icon"></span>
+            <span class="mt-0.5 text-[#1d4ed8]">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" class="h-5 w-5">
+                <path stroke-linecap="round" stroke-linejoin="round" [attr.d]="icons[item.path]" />
+              </svg>
+            </span>
             <span>
               <span class="block font-semibold">{{ item.label }}</span>
               <span class="mt-0.5 block text-xs text-slate-400">{{ item.hint }}</span>
@@ -67,46 +70,21 @@ interface NavItem {
 export class SidebarComponent {
   readonly store = inject(SimulatorStore);
 
-  readonly items: NavItem[] = [
-    {
-      path: '/resumen',
-      label: 'Resumen & Simulador',
-      hint: 'KPIs, matriz P y grafo',
-      icon: iconPath('M4 6h16M4 12h10M4 18h14'),
-    },
-    {
-      path: '/dinamica',
-      label: 'Dinámica & Estacionaria',
-      hint: 'π(t), mezcla y olvido',
-      icon: iconPath('M3 12c2-6 6-9 9-9s7 3 9 9-6 9-9 9-7-3-9-9z'),
-    },
-    {
-      path: '/variables',
-      label: 'Variables Aleatorias & Conjunta',
-      hint: 'PMF, covarianza y H',
-      icon: iconPath('M4 19V5m0 14h16M8 15l3-4 3 2 4-6'),
-    },
-    {
-      path: '/montecarlo',
-      label: 'LGN, TLC & Monte Carlo',
-      hint: 'Convergencia y normalidad',
-      icon: iconPath('M5 19l5-8 4 4 5-9'),
-    },
-    {
-      path: '/sensibilidad',
-      label: 'Sensibilidad & Supuestos',
-      hint: 'Churn y orden 2',
-      icon: iconPath('M4 12h4l3-7 3 14 3-7h3'),
-    },
-    {
-      path: '/ejes',
-      label: 'Mapa de los 20 Ejes',
-      hint: 'Matriz curricular interactiva',
-      icon: iconPath('M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm9 0h7v7h-7v-7z'),
-    },
-  ];
-}
+  readonly icons: Record<string, string> = {
+    '/resumen': 'M4 6h16M4 12h10M4 18h14',
+    '/dinamica': 'M3 12c2-6 6-9 9-9s7 3 9 9-6 9-9 9-7-3-9-9z',
+    '/variables': 'M4 19V5m0 14h16M8 15l3-4 3 2 4-6',
+    '/montecarlo': 'M5 19l5-8 4 4 5-9',
+    '/sensibilidad': 'M4 12h4l3-7 3 14 3-7h3',
+    '/ejes': 'M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm9 0h7v7h-7v-7z',
+  };
 
-function iconPath(d: string): string {
-  return `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" class="h-5 w-5"><path stroke-linecap="round" stroke-linejoin="round" d="${d}"/></svg>`;
+  readonly items: NavItem[] = [
+    { path: '/resumen', label: 'Resumen & Simulador', hint: 'KPIs, matriz P y grafo' },
+    { path: '/dinamica', label: 'Dinámica & Estacionaria', hint: 'π(t), mezcla y olvido' },
+    { path: '/variables', label: 'Variables Aleatorias & Conjunta', hint: 'PMF, covarianza y H' },
+    { path: '/montecarlo', label: 'LGN, TLC & Monte Carlo', hint: 'Convergencia y normalidad' },
+    { path: '/sensibilidad', label: 'Sensibilidad & Supuestos', hint: 'Churn y orden 2' },
+    { path: '/ejes', label: 'Mapa de los 20 Ejes', hint: 'Matriz curricular interactiva' },
+  ];
 }

@@ -97,7 +97,7 @@ export class DinamicaPage {
     const pi = this.store.stationary().pi;
     const mix = this.store.stationary().mixingTime;
     const labels = path.map((_, t) => String(t));
-    const mixMarker = path.map((_, t) => (t === mix ? 1 : null));
+    const mixVertical = path.map((_, t) => (t === mix ? 1 : NaN));
     return {
       type: 'line',
       data: {
@@ -122,12 +122,14 @@ export class DinamicaPage {
           })),
           {
             label: `t_mix=${mix}`,
-            data: mixMarker as number[],
+            data: mixVertical,
             borderColor: '#b91c1c',
             backgroundColor: '#b91c1c',
-            showLine: false,
             pointRadius: 6,
-            pointStyle: 'triangle',
+            pointHoverRadius: 8,
+            pointStyle: 'rectRot',
+            showLine: false,
+            borderWidth: 2,
           },
         ],
       },

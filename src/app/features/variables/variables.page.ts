@@ -2,6 +2,7 @@ import { Component, computed, inject } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { ChartConfiguration } from 'chart.js';
 import { STATE_LABELS, STATE_REVENUE } from '../../core/models/markov.models';
+import { formatMoney } from '../../core/math/linear-algebra';
 import { SimulatorStore } from '../../core/services/simulator.store';
 import { ChartCanvasComponent } from '../../shared/components/chart-canvas/chart-canvas.component';
 import { FormulaBlockComponent } from '../../shared/components/formula-block/formula-block.component';
@@ -21,21 +22,15 @@ import { MatrixTableComponent } from '../../shared/components/matrix-table/matri
       <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <div class="kpi">
           <p class="label">E[R]</p>
-          <p class="mt-2 font-display text-2xl tabular-nums text-[#002868]">
-            {{ bundle().rv.expectation | number: '1.2-2' }} DOP
-          </p>
+          <p class="mt-2 font-display text-2xl tabular-nums text-[#002868]">{{ money(bundle().rv.expectation) }}</p>
         </div>
         <div class="kpi">
           <p class="label">Var(R)</p>
-          <p class="mt-2 font-display text-2xl tabular-nums text-[#002868]">
-            {{ bundle().rv.variance | number: '1.2-2' }}
-          </p>
+          <p class="mt-2 font-display text-2xl tabular-nums text-[#002868]">{{ money(bundle().rv.variance) }}</p>
         </div>
         <div class="kpi">
           <p class="label">Cov(R_t, R_{{ 't+1' }})</p>
-          <p class="mt-2 font-display text-2xl tabular-nums text-[#002868]">
-            {{ bundle().joint.covariance | number: '1.2-2' }}
-          </p>
+          <p class="mt-2 font-display text-2xl tabular-nums text-[#002868]">{{ money(bundle().joint.covariance) }}</p>
         </div>
         <div class="kpi">
           <p class="label">ρ</p>
@@ -136,6 +131,7 @@ export class VariablesPage {
   readonly labels = STATE_LABELS;
   readonly revenues = STATE_REVENUE;
   readonly bundle = computed(() => this.store.rvBundle());
+  readonly money = formatMoney;
 
   readonly campaignBody = computed(() => {
     const rv = this.bundle().rv;

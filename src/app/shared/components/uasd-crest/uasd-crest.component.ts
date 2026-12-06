@@ -33,9 +33,10 @@ export class UasdCrestComponent {
   @Input() showHint = false;
 
   readonly failed = signal(false);
-  readonly currentSrc = signal('images/escudo-uasd.jpg');
+  /** Preferir PNG (incluido en el repo); JPG es el nombre oficial del usuario. */
+  readonly currentSrc = signal('images/escudo-uasd.png');
   readonly hint = 'Coloque escudo-uasd.jpg o .png en public/images/';
-  private triedPng = false;
+  private triedJpg = false;
 
   get sizeClass(): string {
     switch (this.size) {
@@ -49,9 +50,9 @@ export class UasdCrestComponent {
   }
 
   onError(): void {
-    if (!this.triedPng) {
-      this.triedPng = true;
-      this.currentSrc.set('images/escudo-uasd.png');
+    if (!this.triedJpg) {
+      this.triedJpg = true;
+      this.currentSrc.set('images/escudo-uasd.jpg');
       return;
     }
     this.failed.set(true);
