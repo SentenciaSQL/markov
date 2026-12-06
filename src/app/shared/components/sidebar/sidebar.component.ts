@@ -77,6 +77,7 @@ export class SidebarComponent {
     '/montecarlo': 'M5 19l5-8 4 4 5-9',
     '/sensibilidad': 'M4 12h4l3-7 3 14 3-7h3',
     '/ejes': 'M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm9 0h7v7h-7v-7z',
+    '/simulacion': 'M12 3v12m0 0l-4-4m4 4l4-4M4 19h16',
   };
 
   readonly items: NavItem[] = [
@@ -86,5 +87,6 @@ export class SidebarComponent {
     { path: '/montecarlo', label: 'LGN, TLC & Monte Carlo', hint: 'Convergencia y normalidad' },
     { path: '/sensibilidad', label: 'Sensibilidad & Supuestos', hint: 'Churn y orden 2' },
     { path: '/ejes', label: 'Mapa de los 20 Ejes', hint: 'Matriz curricular interactiva' },
+    { path: '/simulacion', label: 'Simulación & Exportación', hint: 'Lotes, CSV/JSON e informe' },
   ];
 }

@@ -57,11 +57,11 @@ src/app/
   core/
     math/           # álgebra lineal, PRNG, VA, Markov, Monte Carlo
     models/         # tipos y caso base UASD
-    services/       # SimulatorStore (Signals)
-  features/         # resumen, dinamica, variables, montecarlo, sensibilidad, ejes
+    services/       # SimulatorStore, batch simulation, export
+  features/         # resumen, dinamica, variables, montecarlo, sensibilidad, ejes, simulacion
   shared/components # sidebar, topbar, grafo SVG, charts, escudo, matrices
   layout/           # shell con menú lateral + topbar
-public/images/      # escudo-uasd.jpg|png
+public/images/      # escudo-uasd.jpg|png|svg
 ```
 
 ## Módulos de la UI
@@ -72,6 +72,7 @@ public/images/      # escudo-uasd.jpg|png
 4. **LGN, TLC & Monte Carlo** — trayectorias, normalidad, error L1 log-log
 5. **Sensibilidad & Supuestos** — churn Premium, orden 1 vs 2
 6. **Mapa de los 20 Ejes** — matriz curricular interactiva
+7. **Simulación & Exportación** — lotes reproducibles, CSV/JSON e informe HTML/Word
 
 ## Semilla y caso base
 
