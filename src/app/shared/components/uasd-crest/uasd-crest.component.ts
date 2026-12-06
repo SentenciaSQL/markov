@@ -20,9 +20,15 @@ import { NgClass } from '@angular/common';
         class="flex flex-col items-center justify-center rounded-full border border-dashed border-blue-300 bg-uasd-mist px-2 text-center"
         [title]="hint"
       >
-        <span class="text-[10px] font-bold uppercase tracking-wide text-[#002868]">UASD</span>
+        <span
+          class="text-[10px] font-bold uppercase tracking-wide text-[#002868]"
+          >UASD</span
+        >
         @if (showHint) {
-          <span class="mt-1 hidden text-[9px] leading-tight text-slate-500 sm:block">public/images/</span>
+          <span
+            class="mt-1 hidden text-[9px] leading-tight text-slate-500 sm:block"
+            >public/images/</span
+          >
         }
       </div>
     }
@@ -46,16 +52,16 @@ export class UasdCrestComponent {
   ];
   private index = 0;
   readonly currentSrc = signal(this.candidates[0]);
-  readonly hint = 'Coloque escudo-uasd.jpg o .png en public/images/';
+  readonly hint = 'Coloque .jpg o .png en public/images/';
 
   get sizeClass(): string {
     switch (this.size) {
       case 'sm':
         return 'h-10 w-10';
       case 'lg':
-        return 'h-20 w-20';
+        return 'h-21 w-20';
       default:
-        return 'h-14 w-14';
+        return 'h-15 w-14';
     }
   }
 
