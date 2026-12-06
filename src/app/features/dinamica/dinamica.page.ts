@@ -97,7 +97,6 @@ export class DinamicaPage {
     const pi = this.store.stationary().pi;
     const mix = this.store.stationary().mixingTime;
     const labels = path.map((_, t) => String(t));
-    const mixVertical = path.map((_, t) => (t === mix ? 1 : NaN));
     return {
       type: 'line',
       data: {
@@ -120,23 +119,31 @@ export class DinamicaPage {
             pointRadius: 0,
             borderWidth: 1.5,
           })),
-          {
-            label: `t_mix=${mix}`,
-            data: mixVertical,
-            borderColor: '#b91c1c',
-            backgroundColor: '#b91c1c',
-            pointRadius: 6,
-            pointHoverRadius: 8,
-            pointStyle: 'rectRot',
-            showLine: false,
-            borderWidth: 2,
-          },
         ],
       },
       options: {
         plugins: {
           legend: { position: 'bottom' },
           tooltip: { mode: 'index', intersect: false },
+          annotation: {
+            annotations: {
+              mixingTime: {
+                type: 'line',
+                xMin: mix,
+                xMax: mix,
+                borderColor: '#b91c1c',
+                borderWidth: 2,
+                borderDash: [4, 4],
+                label: {
+                  display: true,
+                  content: `t_mix=${mix}`,
+                  position: 'start',
+                  backgroundColor: '#b91c1c',
+                  color: '#fff',
+                },
+              },
+            },
+          },
         },
         scales: {
           x: {
@@ -151,7 +158,7 @@ export class DinamicaPage {
           },
         },
       },
-    };
+    } as ChartConfiguration;
   });
 
   readonly forgetChart = computed((): ChartConfiguration => {
