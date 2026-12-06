@@ -36,6 +36,11 @@ export const routes: Routes = [
         path: 'ejes',
         loadComponent: () => import('./features/ejes/ejes.page').then((m) => m.EjesPage),
       },
+      {
+        path: 'simulacion',
+        loadComponent: () =>
+          import('./features/simulacion/simulacion.page').then((m) => m.SimulacionPage),
+      },
     ],
   },
   { path: '**', redirectTo: 'resumen' },
